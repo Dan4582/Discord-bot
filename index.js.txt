@@ -1,0 +1,16 @@
+const { Client, GatewayIntentBits } = require('discord.js');
+const express = require('express');
+
+// Discord bot setup
+const client = new Client({ intents: [GatewayIntentBits.Guilds] });
+
+client.once('ready', () => {
+    console.log(`Logged in as ${client.user.tag}!`);
+});
+
+client.login('YOUR_BOT_TOKEN'); // <- Replace with your bot token
+
+// Web server to keep Replit awake
+const app = express();
+app.get('/', (req, res) => res.send('Bot is running!'));
+app.listen(3000, () => console.log('Web server is running'));
